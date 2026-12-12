@@ -1,6 +1,5 @@
 'use client';
 import { useRef, useCallback } from 'react';
-import Image from 'next/image';
 import '../styles/projects.css';
 
 const projects = [
@@ -8,26 +7,22 @@ const projects = [
     number: '01',
     title: 'Strzykawa',
     subtitle: 'Palarnia kawy, Częstochowa',
-    description: 'Headless Shopify z własnym frontendem React. SEO setup z JSON-LD, Google Merchant Center i AEO Tracker monitorujący widoczność marki w odpowiedziach AI.',
+    description: 'Sklep internetowy dla lokalnej palarni kawy. Szybki, widoczny w Google, sprzedaje bez prowizji od marketplace.',
     reveal: 'Frontend odpięty od Shopify, dane przez Storefront API. Feed produktowy do Merchant Center, dane strukturalne JSON-LD, własny tracker widoczności w odpowiedziach AI.',
     role: 'Frontend + SEO',
     stack: 'Headless Shopify · React · Next.js',
     href: 'https://strzykawa.com',
-    desktopImg: '/screenshots/strzykawa-shop.png',
-    mobileImg: '/screenshots/strzykawa-mobile-shop.png',
     logo: '/strzykawa-logo.png',
   },
   {
     number: '02',
     title: 'WHEN',
     subtitle: 'Autorski system rezerwacji',
-    description: 'Multi-tenant system rezerwacji wdrażany u pierwszych klientów. Bez prowizji, bez vendor lock-in. Panel admina, embeddable widget.',
+    description: 'System rezerwacji dla małych firm. Klient klika, rezerwuje — ty masz to w panelu. Bez Booksy, bez prowizji.',
     reveal: 'Jedna instancja obsługuje wielu klientów, dane rozdzielone przez Row Level Security. Widget do osadzenia na cudzej stronie, panel admina z harmonogramem i powiadomieniami.',
     role: 'Fullstack',
     stack: 'Next.js · Supabase · TypeScript',
     href: 'https://whenbooking.pl',
-    desktopImg: '/screenshots/when-panel.png',
-    mobileImg: '/screenshots/when-mobile-panel.png',
     logo: '/when-logo.svg',
   },
 ];
@@ -80,7 +75,7 @@ function ProjectCard({ project, index }) {
         {/* Scanlines */}
         <div className="project-card-scanlines" aria-hidden="true" />
 
-        {/* Logo klienta */}
+        {/* Logo klienta — wycentrowane */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={project.logo}
@@ -88,45 +83,6 @@ function ProjectCard({ project, index }) {
           className="project-card-logo"
           aria-hidden="true"
         />
-
-        {/* Desktop mockup — perspektywa pochylona w lewo */}
-        <div className="project-card-desktop">
-          <div className="project-card-browser-bar">
-            <span className="project-card-dot" />
-            <span className="project-card-dot" />
-            <span className="project-card-dot" />
-            <span className="project-card-url">{urlLabel}</span>
-          </div>
-          <div className="project-card-screen">
-            <Image
-              src={project.desktopImg}
-              alt={project.title}
-              width={1280}
-              height={800}
-              className="project-card-img"
-              unoptimized
-            />
-          </div>
-        </div>
-
-        {/* Telefon — prawy dolny róg, cały w kadrze */}
-        <div className="project-card-phone" aria-hidden="true">
-          <div className="project-card-phone-speaker" />
-          <div className="project-card-phone-screen">
-            <Image
-              src={project.mobileImg}
-              alt=""
-              width={375}
-              height={812}
-              className="project-card-phone-img"
-              unoptimized
-            />
-          </div>
-          <div className="project-card-phone-home" />
-        </div>
-
-        {/* Tracking bar */}
-        <span className="tracking-bar" aria-hidden="true" />
 
         {/* Hover reveal */}
         <div className="project-reveal" aria-hidden="true">
@@ -160,6 +116,7 @@ function ProjectCard({ project, index }) {
           <h3 className="project-card-title rgb-split-target">{project.title}</h3>
           <span className="project-card-cta">Zobacz →</span>
         </div>
+        <p className="project-card-desc">{project.description}</p>
 
         {/* Body widoczne tylko na dotyku (hover:none) */}
         <div className="project-card-body">
